@@ -28,6 +28,15 @@ if (RK3576)
 	file(GLOB SRC_LIBS ${CMAKE_CURRENT_SOURCE_DIR}/lib/aarch64-rockchip1031-linux-gnu-rk3576/*.*)
 endif()
 
+if (RV1126B)
+if(USE_32BIT)
+
+elseif(USE_64BIT)
+    file(GLOB SRC_LIBS ${CMAKE_CURRENT_SOURCE_DIR}/lib/aarch64-rockchip1240-linux-gnu/*.*)
+endif()
+
+endif()
+
 if (SRC_LIBS)
 	foreach(lib_var ${SRC_LIBS})
 		install(FILES ${lib_var} DESTINATION "lib")
