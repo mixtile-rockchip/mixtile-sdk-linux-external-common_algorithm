@@ -44,6 +44,12 @@ if (USE_UCLIBC)
 				FILES_MATCHING PATTERN "*.*"
 			)
 		endif()
+		if (RV1106_RV1103)
+			install(DIRECTORY ${CMAKE_CURRENT_SOURCE_DIR}/conf_rv1106_rv1103/
+				DESTINATION "vqefiles"
+				FILES_MATCHING PATTERN "*.*"
+			)
+		endif()
 	endif()
 
 	if(RKAPPLUS_ENABLE)
