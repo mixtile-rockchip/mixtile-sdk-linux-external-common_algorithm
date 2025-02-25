@@ -30,9 +30,9 @@ endif()
 
 if (RV1126B)
 if(USE_32BIT)
-
+	file(GLOB SRC_LIBS ${CMAKE_CURRENT_SOURCE_DIR}/lib/arm-rockchip1240-linux-gnueabihf/*.*)
 elseif(USE_64BIT)
-    file(GLOB SRC_LIBS ${CMAKE_CURRENT_SOURCE_DIR}/lib/aarch64-rockchip1240-linux-gnu/*.*)
+	file(GLOB SRC_LIBS ${CMAKE_CURRENT_SOURCE_DIR}/lib/aarch64-rockchip1240-linux-gnu/*.*)
 endif()
 
 endif()
