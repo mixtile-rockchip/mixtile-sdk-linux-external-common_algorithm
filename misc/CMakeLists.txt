@@ -28,6 +28,10 @@ if (RK3576)
 	file(GLOB SRC_LIBS ${CMAKE_CURRENT_SOURCE_DIR}/lib/aarch64-rockchip1031-linux-gnu-rk3576/*.*)
 endif()
 
+if (RK3566_RK3568)
+	file(GLOB SRC_LIBS ${CMAKE_CURRENT_SOURCE_DIR}/lib/aarch64-rockchip1031-linux-gnu/*.*)
+endif()
+
 if (RV1126B)
 if(USE_32BIT)
 	file(GLOB SRC_LIBS ${CMAKE_CURRENT_SOURCE_DIR}/lib/arm-rockchip1240-linux-gnueabihf/*.*)
