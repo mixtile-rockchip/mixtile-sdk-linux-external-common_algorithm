@@ -6,6 +6,18 @@ extern "C" {
 
 #include <stdint.h>
 
+typedef void (*RKMUXER_LOG_FN)(const char *msg, va_list list);
+
+#define RKMUXER_TRACE(level, fmt, ...)           \
+      do {                                          \
+          rkmuxer_log(level, fmt, __FUNCTION__,       \
+                  __LINE__, ##__VA_ARGS__);         \
+      } while (0)
+
+#define RKMUXER_LOG(level, fmt, ...)  RKMUXER_TRACE(level, fmt, ##__VA_ARGS__)
+
+void rkmuxer_log(int level, const char *fmt, const char *fname, const int row, ...);
+
 typedef struct {
 	unsigned int width;
 	unsigned int height;
@@ -50,6 +62,8 @@ int rkmuxer_write_audio_frame(int id, unsigned char *buffer, unsigned int buffer
                               int64_t present_time);
 
 long long int rkmuxer_get_thumb_pos(int id);
+
+void rkmuxer_set_log_callback(RKMUXER_LOG_FN log_fn);
 
 #ifdef __cplusplus
 }
