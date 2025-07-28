@@ -126,6 +126,13 @@ if (USE_64BIT)
 				${CMAKE_CURRENT_SOURCE_DIR}/lib64/librkaudio_common.a
 			DESTINATION "lib"
 		)
+
+		if (RV1126B)
+			install(DIRECTORY ${CMAKE_CURRENT_SOURCE_DIR}/conf_rv1126b/
+				DESTINATION "vqefiles"
+				FILES_MATCHING PATTERN "*.*"
+			)
+		endif()
 	endif()
 
 	if(RKAPPLUS_ENABLE)
