@@ -5,6 +5,7 @@ extern "C" {
 #endif
 
 #include <stdint.h>
+#include <stdarg.h>
 
 typedef void (*RKMUXER_LOG_FN)(const char *msg, va_list list);
 
