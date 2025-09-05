@@ -120,13 +120,21 @@ if (USE_32BIT)
 
 	if (RV1126B)
 		if (RKAPPLUS_AINR_ENABLE)
-			install(FILES ${CMAKE_CURRENT_SOURCE_DIR}/lib32/librkaudio_vqe_ainr.so
+			install(FILES ${CMAKE_CURRENT_SOURCE_DIR}/lib32/librkaudio_vqe_ainr_rv1126b.so
 				DESTINATION "lib"
 				RENAME librkaudio_vqe.so
 			)
-			install(FILES ${CMAKE_CURRENT_SOURCE_DIR}/lib32/librkaudio_vqe_ainr.a
+			install(FILES ${CMAKE_CURRENT_SOURCE_DIR}/lib32/librkaudio_vqe_ainr_rv1126b.a
 				DESTINATION "lib"
 				RENAME librkaudio_vqe.a
+			)
+			install(FILES ${CMAKE_CURRENT_SOURCE_DIR}/lib32/librkaudio_common_ainr_rv1126b.so
+				DESTINATION "lib"
+				RENAME librkaudio_common.so
+			)
+			install(FILES ${CMAKE_CURRENT_SOURCE_DIR}/lib32/librkaudio_common_ainr_rv1126b.a
+				DESTINATION "lib"
+				RENAME librkaudio_common.a
 			)
 			install(FILES ${CMAKE_CURRENT_SOURCE_DIR}/conf_ainr/config_aivqe_ainr.json
 				DESTINATION "vqefiles"
@@ -178,13 +186,21 @@ if (USE_64BIT)
 
 	if (RV1126B)
 		if (RKAPPLUS_AINR_ENABLE)
-			install(FILES ${CMAKE_CURRENT_SOURCE_DIR}/lib64/librkaudio_vqe_ainr.so
+			install(FILES ${CMAKE_CURRENT_SOURCE_DIR}/lib64/librkaudio_vqe_ainr_rv1126b.so
 				DESTINATION "lib"
 				RENAME librkaudio_vqe.so
 			)
-			install(FILES ${CMAKE_CURRENT_SOURCE_DIR}/lib64/librkaudio_vqe_ainr.a
+			install(FILES ${CMAKE_CURRENT_SOURCE_DIR}/lib64/librkaudio_vqe_ainr_rv1126b.a
 				DESTINATION "lib"
 				RENAME librkaudio_vqe.a
+			)
+			install(FILES ${CMAKE_CURRENT_SOURCE_DIR}/lib64/librkaudio_common_ainr_rv1126b.so
+				DESTINATION "lib"
+				RENAME librkaudio_common.so
+			)
+			install(FILES ${CMAKE_CURRENT_SOURCE_DIR}/lib64/librkaudio_common_ainr_rv1126b.a
+				DESTINATION "lib"
+				RENAME librkaudio_common.a
 			)
 			install(FILES ${CMAKE_CURRENT_SOURCE_DIR}/conf_ainr/config_aivqe_ainr.json
 				DESTINATION "vqefiles"
