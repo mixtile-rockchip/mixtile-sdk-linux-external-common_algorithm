@@ -1,12 +1,12 @@
 {
 	"version": "1.0.0",
 	"AlgoParams": {
-		"src_format": 0,
-		"dst_format": 0,
-		"src_width": 1920,
-		"src_height": 1080,
-		"dst_width": 1920,
-		"dst_height": 1080,
+		"src_format": 1,
+		"dst_format": 2,
+		"src_width": 3840,
+		"src_height": 2160,
+		"dst_width": 3840,
+		"dst_height": 2160,
 		"frame_rate": 30.0,
 
 		"fifo_num": 0,

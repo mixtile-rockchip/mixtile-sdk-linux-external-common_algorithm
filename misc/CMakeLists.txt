@@ -38,7 +38,7 @@ if(USE_32BIT)
 elseif(USE_64BIT)
 	file(GLOB SRC_LIBS ${CMAKE_CURRENT_SOURCE_DIR}/lib/aarch64-rockchip1240-linux-gnu/*.*)
 endif()
-
+install(DIRECTORY rkdis_config/ DESTINATION share/rkdis_config FILES_MATCHING PATTERN "*.json")
 endif()
 
 if (SRC_LIBS)
