@@ -44,6 +44,7 @@ typedef struct StVideoParam {
 	int vir_height;
 	int frag_keyframe;
 	ThumbParam thumb;
+	int moov_front; // 0: moov back, 1: moov front
 } VideoParam;
 
 typedef struct StAudioParam {
