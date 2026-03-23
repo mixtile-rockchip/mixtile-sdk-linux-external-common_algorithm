@@ -80,10 +80,18 @@ endif()
 
 if (USE_32BIT)
 	if(RKAPPLUS_AED_ENABLE OR RKAPPLUS_ENABLE)
+		if (TOOLCHAIN_PRFIX MATCHES "-musl")
+			install(
+				FILES ${CMAKE_CURRENT_SOURCE_DIR}/${TOOLCHAIN_PRFIX}/librkaudio_common.so
+				${CMAKE_CURRENT_SOURCE_DIR}/${TOOLCHAIN_PRFIX}/librkaudio_common.a
+				DESTINATION "lib"
+			)
+		else()
 		install(FILES ${CMAKE_CURRENT_SOURCE_DIR}/lib32/librkaudio_common.so
 				${CMAKE_CURRENT_SOURCE_DIR}/lib32/librkaudio_common.a
 			DESTINATION "lib"
 		)
+		endif()
 
 		if (RV1126B)
 			install(DIRECTORY ${CMAKE_CURRENT_SOURCE_DIR}/conf_rv1126b/
@@ -94,24 +102,48 @@ if (USE_32BIT)
 	endif()
 
 	if(RKAPPLUS_ENABLE)
+		if (TOOLCHAIN_PRFIX MATCHES "-musl")
+			install(
+				FILES ${CMAKE_CURRENT_SOURCE_DIR}/${TOOLCHAIN_PRFIX}/librkaudio_vqe.so
+				${CMAKE_CURRENT_SOURCE_DIR}/${TOOLCHAIN_PRFIX}/librkaudio_vqe.a
+				DESTINATION "lib"
+			)
+		else()
 		install(FILES ${CMAKE_CURRENT_SOURCE_DIR}/lib32/librkaudio_vqe.so
 			${CMAKE_CURRENT_SOURCE_DIR}/lib32/librkaudio_vqe.a
 			DESTINATION "lib"
 		)
+		endif()
 	endif()
 
 	if (RKAPPLUS_AED_ENABLE)
+		if (TOOLCHAIN_PRFIX MATCHES "-musl")
+			install(
+				FILES ${CMAKE_CURRENT_SOURCE_DIR}/${TOOLCHAIN_PRFIX}/librkaudio_detect.so
+				${CMAKE_CURRENT_SOURCE_DIR}/${TOOLCHAIN_PRFIX}/librkaudio_detect.a
+				DESTINATION "lib"
+			)
+		else()
 		install(FILES ${CMAKE_CURRENT_SOURCE_DIR}/lib32/librkaudio_detect.so
 				${CMAKE_CURRENT_SOURCE_DIR}/lib32/librkaudio_detect.a
 			DESTINATION "lib"
 	)
+		endif()
 	endif()
 
 	if (RKAPPLUS_EFFECT_EQDRC_ENABLE)
+		if (TOOLCHAIN_PRFIX MATCHES "-musl")
+			install(
+				FILES ${CMAKE_CURRENT_SOURCE_DIR}/${TOOLCHAIN_PRFIX}/librkaudio_effect_eqdrc.so
+				${CMAKE_CURRENT_SOURCE_DIR}/${TOOLCHAIN_PRFIX}/librkaudio_effect_eqdrc.a
+				DESTINATION "lib"
+			)
+		else()
 		install(FILES ${CMAKE_CURRENT_SOURCE_DIR}/lib32/librkaudio_effect_eqdrc.so
 			      ${CMAKE_CURRENT_SOURCE_DIR}/lib32/librkaudio_effect_eqdrc.a
 			DESTINATION "lib"
 		)
+		endif()
 		install(DIRECTORY ${CMAKE_CURRENT_SOURCE_DIR}/conf/
 			DESTINATION "vqefiles"
 			FILES_MATCHING PATTERN "*.bin"
